@@ -698,10 +698,41 @@ body {
   -webkit-user-select: none;
 }
 
-.board-workspace:fullscreen {
+.board-workspace:fullscreen,
+.board-workspace.mobile-expanded {
   background: var(--bg);
   padding: 10px;
   height: 100vh;
+}
+
+.board-workspace.mobile-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+}
+
+.board-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-only-btn {
+  display: none;
+}
+
+.board-task-collapsible {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.board-task-collapsible.collapsed {
+  display: none;
 }
 
 .board-sidebar {
@@ -1019,7 +1050,7 @@ body {
   z-index: 2;
 }
 
-/* Адаптивность под телефон (390x844) и планшет */
+/* Адаптивность под телефон (360–430px) и планшет */
 @media (max-width: 960px) {
   .board-workspace {
     grid-template-columns: 1fr;
@@ -1028,35 +1059,148 @@ body {
   }
   .board-sidebar {
     max-height: none;
+    overflow: visible;
   }
   .notebook-sheet-wrap {
-    min-height: 440px;
+    min-height: 460px;
   }
 }
 
 @media (max-width: 720px) {
+  body {
+    overflow-x: hidden;
+  }
+
   .topbar {
-    padding: 10px 12px;
+    position: static;
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    gap: 8px;
+  }
+  .brand-badge {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .brand-text h1 {
+    font-size: 15px;
   }
   .brand-sub { display: none; }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
   .main-tabs {
     width: 100%;
     order: 3;
+    gap: 4px;
+    padding: 3px;
   }
   .tab-btn {
     flex: 1;
-    padding: 8px 6px;
-    font-size: 12.5px;
+    padding: 7px 4px;
+    font-size: 12px;
+    min-height: 38px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+
   .view-section {
-    padding: 12px 10px 36px;
+    padding: 10px 10px calc(28px + env(safe-area-inset-bottom));
+  }
+  .board-section {
+    padding: 8px 8px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  /* Панель варианта и кнопки под палец */
+  .exam-toolbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .exam-meta {
+    gap: 6px;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+  .exam-buttons {
+    width: 100%;
+  }
+  .exam-buttons .btn,
+  .exam-bottom-bar .btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Карточки заданий */
+  .tasks-list {
+    gap: 12px;
   }
   .task-card {
-    padding: 14px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .task-head {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .task-statement p,
+  .task-bullets {
+    font-size: 15px;
   }
   .task-body {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+  .task-diagram {
+    padding: 6px;
+  }
+  .geo-svg {
+    max-width: 300px;
+  }
+  .num-input {
+    width: 116px;
+    font-size: 18px;
+    min-height: 44px;
+  }
+  .choice-btn {
+    font-size: 13.5px;
+    padding: 8px 11px;
+  }
+
+  /* Тренажёр: 1 аккуратная свайп-строка вместо 5 этажей */
+  .trainer-header {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .trainer-selector {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .trainer-selector::-webkit-scrollbar {
+    display: none;
+  }
+  .num-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 7px 11px;
+    min-height: 38px;
+  }
+  .trainer-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Задание 5: мобильный переключатель сеток */
   .t5-mobile-tabs {
     display: flex;
   }
@@ -1070,12 +1214,135 @@ body {
   }
   .paint-grid {
     max-width: 260px;
+    overscroll-behavior: contain;
+  }
+
+  /* Доска учителя на телефоне */
+  .mobile-only-btn {
+    display: inline-flex;
+  }
+  .hide-xs {
+    display: none;
+  }
+  .board-workspace {
+    gap: 8px;
+  }
+  .board-workspace.mobile-expanded {
+    display: flex;
+    flex-direction: column;
+  }
+  .board-workspace.mobile-expanded .board-notebook-pane {
+    flex: 1;
+    min-height: 0;
+  }
+  .board-workspace.mobile-expanded .notebook-sheet-wrap {
+    min-height: 0;
+    height: auto;
+  }
+  .board-sidebar {
+    padding: 10px;
+    gap: 8px;
+  }
+  .board-task-tabs {
+    gap: 4px;
+  }
+  .btab {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .board-statement {
+    font-size: 13.5px;
+    padding: 8px 10px;
+  }
+  .board-diagram-box {
+    min-height: 185px;
+  }
+  .board-diagram-stage {
+    padding: 6px;
+  }
+  .board-diagram-svg .geo-svg {
+    max-height: 215px;
+    max-width: 100%;
+  }
+
+  /* Компактная 2-строчная панель рисования на телефоне */
+  .board-toolbar {
+    padding: 6px 8px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .tool-group {
+    gap: 4px;
+  }
+  .tool-lbl {
+    display: none;
+  }
+  .tool-btn {
+    padding: 6px 10px;
+    min-height: 38px;
+    min-width: 38px;
+    font-size: 15px;
+  }
+  .color-dot {
+    width: 28px;
+    height: 28px;
+  }
+  .width-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .notebook-sheet-wrap {
+    min-height: 58dvh;
+    background-size: 22px 22px;
   }
   .notebook-margin-line {
-    left: 34px;
+    left: 30px;
   }
   .notebook-header-stamp {
-    left: 44px;
-    font-size: 12px;
+    left: 38px;
+    top: 6px;
+    font-size: 11.5px;
+    right: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Шаблон 3 сеток 5x5 для Задания 5 идеально влезает в экран 360px+ */
+  .notebook-t5-template {
+    top: 34px;
+    left: 36px;
+    right: 8px;
+    gap: 8px;
+    justify-content: space-around;
+  }
+  .t5-tpl-card span {
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+  .t5-tpl-grid {
+    width: 90px;
+    height: 90px;
+    border-width: 2px;
+    background-size: 18px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tab-btn {
+    font-size: 11.5px;
+    padding: 6px 3px;
+  }
+  .btab {
+    min-width: 34px;
+    padding: 5px 6px;
+    font-size: 12.5px;
+  }
+  .t5-tpl-grid {
+    width: 80px;
+    height: 80px;
+    background-size: 16px 16px;
   }
 }

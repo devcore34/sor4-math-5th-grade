@@ -220,7 +220,7 @@ function renderAnswerControlsHTML(task, input, result, mode) {
 
       <div class="answer-row">
         <label class="answer-label" for="inp-${mode}-1">3) Площадь каждого треугольника (S₁ = S₂ = S₃):</label>
-        <input id="inp-${mode}-1" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*"
+        <input id="inp-${mode}-1" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off"
           placeholder="число" value="${escapeAttr(input.eachArea)}"
           data-action="num-input" data-task-id="1" data-mode="${mode}" />
         <span class="unit-label">см²</span>
@@ -237,7 +237,7 @@ function renderAnswerControlsHTML(task, input, result, mode) {
     return `
       <div class="answer-row">
         <label class="answer-label" for="inp-${mode}-${task.id}">${labelMap[task.id]}</label>
-        <input id="inp-${mode}-${task.id}" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*"
+        <input id="inp-${mode}-${task.id}" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off"
           placeholder="число" value="${escapeAttr(input)}"
           data-action="num-input" data-task-id="${task.id}" data-mode="${mode}" />
         <span class="unit-label">см²</span>
@@ -710,10 +710,42 @@ document.getElementById('btnClearDiagramDraw').addEventListener('click', () => {
   diagramOverlay.clearCurrent();
 });
 
+document.getElementById('btnToggleMobileTask')?.addEventListener('click', (e) => {
+  const box = document.getElementById('boardTaskCollapsible');
+  if (!box) return;
+  const isCollapsed = box.classList.toggle('collapsed');
+  e.currentTarget.textContent = isCollapsed ? '📐 Чертёж' : '📐 Скрыть';
+  requestAnimationFrame(() => {
+    notebookBoard.resize();
+    if (!isCollapsed) diagramOverlay.resize();
+  });
+});
+
 document.getElementById('btnBoardFullscreen').addEventListener('click', () => {
   const ws = document.getElementById('boardWorkspace');
+  const isSmallScreen = window.innerWidth <= 720;
+  // На iPhone/мобильных браузерах Fullscreen API часто недоступен — используем CSS-полноэкранный режим!
+  if (isSmallScreen || !ws.requestFullscreen) {
+    const expanded = ws.classList.toggle('mobile-expanded');
+    document.body.style.overflow = expanded ? 'hidden' : '';
+    const box = document.getElementById('boardTaskCollapsible');
+    const toggleBtn = document.getElementById('btnToggleMobileTask');
+    if (expanded && box && !box.classList.contains('collapsed')) {
+      box.classList.add('collapsed');
+      if (toggleBtn) toggleBtn.textContent = '📐 Чертёж';
+    }
+    requestAnimationFrame(() => {
+      notebookBoard.resize();
+      diagramOverlay.resize();
+    });
+    return;
+  }
+
   if (!document.fullscreenElement) {
-    ws.requestFullscreen?.().catch(() => {});
+    ws.requestFullscreen().catch(() => {
+      ws.classList.toggle('mobile-expanded');
+      requestAnimationFrame(() => notebookBoard.resize());
+    });
   } else {
     document.exitFullscreen?.().catch(() => {});
   }
