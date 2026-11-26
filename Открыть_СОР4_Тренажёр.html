@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>СОР-4 · Математика 5 класс — Тренажёр и Доска учителя</title>
+  <script type="module" crossorigin>(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const a of document.querySelectorAll('link[rel="modulepreload"]'))s(a);new MutationObserver(a=>{for(const i of a)if(i.type==="childList")for(const r of i.addedNodes)r.tagName==="LINK"&&r.rel==="modulepreload"&&s(r)}).observe(document,{childList:!0,subtree:!0});function n(a){const i={};return a.integrity&&(i.integrity=a.integrity),a.referrerPolicy&&(i.referrerPolicy=a.referrerPolicy),a.crossOrigin==="use-credentials"?i.credentials="include":a.crossOrigin==="anonymous"?i.credentials="omit":i.credentials="same-origin",i}function s(a){if(a.ep)return;a.ep=!0;const i=n(a);fetch(a.href,i)}})();function L(e,t){return Math.floor(Math.random()*(t-e+1))+e}function I(e){return e[L(0,e.length-1)]}function m(e,t){if(!Number.isInteger(e)||e<=0)throw new Error(`Non-integer or non-positive value in ${t}: ${e}`);return e}function K(e=""){const t=[4,6,8,10,12],n=[6,8,10,12,14,16];let s,a,i;for(let u=0;u<60&&(s=I(t),a=I(n),!(!(3*s<=a)&&(i=`${s}_${a}`,i!==e)));u++);const r=m(3*s,"t1.ad"),o=m(a,"t1.ab"),l=m(s*a/2,"t1.eachArea"),d=m(r*o/2,"t1.totalHalf");return m(d/3,"t1.totalHalfDiv3"),{id:1,points:4,sig:i,title:"Задание 1",params:{a:s,ad:r,ab:o},answer:{relation:"eq",reason:"base_height",eachArea:l},meta:{totalHalf:d},compareOptions:[{id:"eq",label:"S₁ = S₂ = S₃"},{id:"lt",label:"S₁ < S₂ < S₃"},{id:"gt",label:"S₁ > S₂ > S₃"},{id:"mid",label:"S₁ = S₃ < S₂"}],reasonOptions:[{id:"base_height",label:"У всех трёх треугольников равные основания (AP = PQ = QD) и общая высота AB"},{id:"same_sides",label:"У всех трёх треугольников равны все стороны (треугольники равны)"},{id:"bigger_side",label:"Чем длиннее наклонная сторона (PB, QB, DB), тем больше площадь"}]}}function pt(e,t){const n=t.relation===e.answer.relation,s=t.reason===e.answer.reason,a=parseInt(String(t.eachArea??"").trim(),10),i=Number.isInteger(a)&&a===e.answer.eachArea;let r=0;return n&&(r+=1),s&&(r+=1),i&&(r+=2),{earned:r,max:e.points,isFull:r===e.points,details:{relOk:n,reasonOk:s,numOk:i}}}function U(e=""){const t=[4,6,8,10,12],n=[6,8,10,12],s=[3,4,5];let a,i,r,o;for(let $=0;$<60&&(a=I(t),i=I(n),r=I(s),!(!(a===8&&i===10&&r===3)&&(o=`${a}_${i}_${r}`,o!==e)));$++);const l=m(a*i/2,"t2.sPbc"),d=m(r*l,"t2.sApb"),u=m(2*d,"t2.sRect"),h=m(u/i,"t2.dc"),b=m(h-a,"t2.dp"),p=m(b*i/2,"t2.sDap");return m(d-l,"t2.sDapCheck"),{id:2,points:5,sig:o,title:"Задание 2",params:{pc:a,bc:i,k:r},answer:p,meta:{sPbc:l,sApb:d,sRect:u,dc:h,dp:b}}}function $t(e,t){const n=parseInt(String(t??"").trim(),10),s=Number.isInteger(n)&&n===e.answer;return{earned:s?e.points:0,max:e.points,isFull:s}}const xt=[[12,6],[24,8],[24,12],[30,6],[30,20],[36,12],[36,18],[40,10],[40,24],[48,16],[48,24],[60,20],[60,30],[60,40]];function J(e=""){let t,n,s;for(let C=0;C<40&&([t,n]=I(xt),s=`${t}_${n}`,s===e);C++);const a=m(t*(t+n),"t3.sRect"),i=m(t*(t+n)/2,"t3.sBcd"),r=m((t-n)*t/2,"t3.sDrp"),o=m(n*n/2,"t3.sPab"),l=m((t-n)*n,"t3.sEmpty"),d=m((t+n)*t/2,"t3.sTrap"),u=m(t*n/(t+n),"t3.mq"),h=m(n-u,"t3.pm"),b=m(h*n/2,"t3.sPbm"),p=m(h*t/2,"t3.sPdm"),$=m(a-i-r-o-l,"t3.sBdp");if($!==b+p)throw new Error(`Task3 mismatch: ${$} vs ${b+p}`);return{id:3,points:6,sig:s,title:"Задание 3",params:{a:t,b:n},answer:$,meta:{sRect:a,sBcd:i,sDrp:r,sPab:o,sEmpty:l,sTrap:d,mq:u,pm:h,sPbm:b,sPdm:p}}}function yt(e,t){const n=parseInt(String(t??"").trim(),10),s=Number.isInteger(n)&&n===e.answer;return{earned:s?e.points:0,max:e.points,isFull:s}}function Z(e=""){const t=[[6,8],[6,10],[8,10],[8,12],[8,14],[10,12],[10,14],[10,18],[12,14],[12,16],[12,18],[12,20],[12,22],[14,16],[14,18],[14,20],[14,22],[14,24]];let n,s,a;for(let b=0;b<40&&([n,s]=I(t),a=`${n}_${s}`,a===e);b++);const i=m(2*n,"t4.dc"),r=m(s*i,"t4.areaTotal");m(r/s,"t4.dcFromArea");const o=m(s-n,"t4.bf"),l=m(s*n/2,"t4.sAde"),d=m(n*n/2,"t4.sEcf"),u=m(i*o/2,"t4.sAbf"),h=m(r-l-d-u,"t4.sAef");return{id:4,points:6,sig:a,title:"Задание 4",params:{areaTotal:r,ad:s},answer:h,meta:{dc:i,k:n,bf:o,sAde:l,sEcf:d,sAbf:u}}}function kt(e,t){const n=parseInt(String(t??"").trim(),10),s=Number.isInteger(n)&&n===e.answer;return{earned:s?e.points:0,max:e.points,isFull:s}}const G=[{name:"Ступенчатый уголок",cubes:[[0,0,0],[1,0,0],[2,0,0],[0,0,1],[1,0,1],[0,0,2],[1,0,2],[0,1,0],[1,1,0],[0,1,1],[0,2,0]]},{name:"Лесенка с башней",cubes:[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[0,0,1],[1,0,1],[0,0,2],[0,1,0],[1,1,0],[2,1,0],[0,1,1],[0,2,0],[1,2,0],[0,3,0]]},{name:"Двойная ступень",cubes:[[0,0,0],[1,0,0],[2,0,0],[0,0,1],[1,0,1],[2,0,1],[1,0,2],[2,0,2],[0,1,0],[1,1,0],[0,1,1],[0,2,0]]},{name:"Крест с вершиной",cubes:[[1,0,0],[0,0,1],[1,0,1],[2,0,1],[1,0,2],[1,0,3],[1,1,0],[1,1,1],[2,1,1],[1,2,1]]},{name:"Арка-терраса",cubes:[[0,0,0],[1,0,0],[2,0,0],[0,0,1],[2,0,1],[0,0,2],[1,0,2],[2,0,2],[0,1,0],[1,1,0],[2,1,0],[0,1,1],[0,2,0]]},{name:"Угловая пирамида",cubes:[[0,0,0],[1,0,0],[2,0,0],[0,0,1],[1,0,1],[2,0,1],[0,0,2],[1,0,2],[0,0,3],[0,1,0],[1,1,0],[0,1,1],[1,1,1],[0,1,2],[0,2,0],[0,2,1],[0,3,0]]},{name:"Ступени со смещением",cubes:[[0,0,0],[1,0,0],[2,0,0],[1,0,1],[2,0,1],[3,0,1],[1,0,2],[0,1,0],[1,1,0],[1,1,1],[2,1,1],[1,2,0]]},{name:"Башня у края",cubes:[[0,0,0],[1,0,0],[2,0,0],[0,0,1],[1,0,1],[0,0,2],[1,0,2],[2,0,2],[0,1,0],[0,1,1],[0,1,2],[0,2,0],[0,2,1]]}];function wt(){const e=L(3,4),t=L(3,4),n=3,s=Array.from({length:e},()=>Array(t).fill(0));s[0][0]=L(2,n);const a=[[0,0]],i=L(5,8),r=[[1,0],[0,1],[-1,0],[0,-1]];let o=0;for(;a.length<i&&o<100;){o++;const[d,u]=I(a),[h,b]=I(r),p=d+h,$=u+b;if(p<0||p>=e||$<0||$>=t||s[p][$]>0)continue;const C=Math.max(1,s[d][u]);s[p][$]=L(1,Math.min(C,p===0&&$===0?n:2)),a.push([p,$])}const l=[];for(let d=0;d<e;d++)for(let u=0;u<t;u++)for(let h=0;h<s[d][u];h++)l.push([d,h,u]);return{name:"Пространственная фигура",cubes:l}}function Et(e){const t=new Set,n=new Set,s=new Set;let a=0,i=0;for(const[r,o,l]of e)o>a&&(a=o),l>i&&(i=l);for(const[r,o,l]of e)t.add(`${l},${r}`),n.add(`${a-o},${r}`),s.add(`${a-o},${i-l}`);return{top:F(t),front:F(n),side:F(s)}}function F(e){if(!e||e.size===0)return"";const t=[];let n=1/0,s=1/0;for(const a of e){const[i,r]=a.split(",").map(Number);i<n&&(n=i),r<s&&(s=r),t.push([i,r])}return t.map(([a,i])=>`${a-n},${i-s}`).sort().join("|")}function tt(e="",t=!1){let n,s;if(t)n=G[0],s=n.name;else for(let i=0;i<20&&(n=Math.random()<.65?I(G):wt(),s=n.cubes.map(r=>r.join(".")).join(";"),s===e);i++);const a=Et(n.cubes);return{id:5,points:4,sig:s,title:"Задание 5",params:{name:n.name,cubes:n.cubes,cubeCount:n.cubes.length},answer:a}}function It(e,t){const n=F(t.top)===e.answer.top,s=F(t.front)===e.answer.front,a=F(t.side)===e.answer.side,i=(n?1:0)+(s?1:0)+(a?1:0);return{earned:i===3?4:i,max:e.points,isFull:i===3,details:{topOk:n,frontOk:s,sideOk:a}}}function et(e=null){return{variantNumber:e?e.variantNumber+1:1,tasks:[K(e?.tasks?.[0]?.sig||""),U(e?.tasks?.[1]?.sig||""),J(e?.tasks?.[2]?.sig||""),Z(e?.tasks?.[3]?.sig||""),tt(e?.tasks?.[4]?.sig||"",!e)]}}function O(e,t=""){switch(e){case 1:return K(t);case 2:return U(t);case 3:return J(t);case 4:return Z(t);case 5:return tt(t,!1);default:return K(t)}}function j(e,t){switch(e.id){case 1:return pt(e,t);case 2:return $t(e,t);case 3:return yt(e,t);case 4:return kt(e,t);case 5:return It(e,t);default:return{earned:0,max:0,isFull:!1}}}function Tt(e){const{ad:t,ab:n}=e.params,s=78,a=236,i=34,r=286,o=(r-i)/3,l=i+o,d=i+2*o;return`
+    <svg class="geo-svg" viewBox="0 0 320 326" role="img" aria-label="Чертёж к заданию 1: прямоугольник ABCD">
+      <defs>
+        <pattern id="diagHatch1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="var(--svg-accent-soft)" stroke-width="2" />
+        </pattern>
+      </defs>
+
+      \x3C!-- Лёгкая подсветка трёх треугольников -->
+      <polygon points="${s},${r} ${s},${d} ${a},${r}" fill="var(--svg-tint-1)" />
+      <polygon points="${s},${d} ${s},${l} ${a},${r}" fill="var(--svg-tint-2)" />
+      <polygon points="${s},${l} ${s},${i} ${a},${r}" fill="var(--svg-tint-3)" />
+
+      \x3C!-- Прямоугольник ABCD -->
+      <rect x="${s}" y="${i}" width="${a-s}" height="${r-i}" fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" />
+
+      \x3C!-- Знак прямого угла у A -->
+      <polyline points="${s},${r-14} ${s+14},${r-14} ${s+14},${r}" fill="none" stroke="var(--svg-muted)" stroke-width="1.6" />
+
+      \x3C!-- Отрезки PB, QB, DB -->
+      <line x1="${s}" y1="${d}" x2="${a}" y2="${r}" stroke="var(--svg-stroke)" stroke-width="2.2" />
+      <line x1="${s}" y1="${l}" x2="${a}" y2="${r}" stroke="var(--svg-stroke)" stroke-width="2.2" />
+      <line x1="${s}" y1="${i}" x2="${a}" y2="${r}" stroke="var(--svg-stroke)" stroke-width="2.2" />
+
+      \x3C!-- Засечки равенства AP = PQ = QD -->
+      <line x1="${s-7}" y1="${i+o*.5}" x2="${s+7}" y2="${i+o*.5}" stroke="var(--svg-accent)" stroke-width="2.4" />
+      <line x1="${s-7}" y1="${l+o*.5}" x2="${s+7}" y2="${l+o*.5}" stroke="var(--svg-accent)" stroke-width="2.4" />
+      <line x1="${s-7}" y1="${d+o*.5}" x2="${s+7}" y2="${d+o*.5}" stroke="var(--svg-accent)" stroke-width="2.4" />
+
+      \x3C!-- Точки P и Q -->
+      <circle cx="${s}" cy="${l}" r="4" fill="var(--svg-accent)" />
+      <circle cx="${s}" cy="${d}" r="4" fill="var(--svg-accent)" />
+
+      \x3C!-- Подписи вершин -->
+      <text x="${s-18}" y="${i+4}" class="svg-vertex">D</text>
+      <text x="${a+10}" y="${i+4}" class="svg-vertex">C</text>
+      <text x="${s-18}" y="${r+14}" class="svg-vertex">A</text>
+      <text x="${a+10}" y="${r+14}" class="svg-vertex">B</text>
+      <text x="${s-22}" y="${l+6}" class="svg-vertex">Q</text>
+      <text x="${s-22}" y="${d+6}" class="svg-vertex">P</text>
+
+      \x3C!-- Подписи площадей S1, S2, S3 (строго внутри своих треугольников, без пересечений) -->
+      <text x="${s+36}" y="${r-22}" text-anchor="middle" class="svg-area-label">S₁</text>
+      <text x="${s+30}" y="${d-14}" text-anchor="middle" class="svg-area-label">S₂</text>
+      <text x="${s+22}" y="${l-6}" text-anchor="middle" class="svg-area-label">S₃</text>
+
+      \x3C!-- Размеры сторон -->
+      <text x="${(s+a)/2}" y="${r+28}" text-anchor="middle" class="svg-dim">${n} см</text>
+      <text x="${a+16}" y="${(i+r)/2+5}" class="svg-dim">${t} см</text>
+    </svg>
+  `}function Ct(e){const{pc:t,bc:n}=e.params,s=38,a=304,i=52,r=208,o=216;return`
+    <svg class="geo-svg" viewBox="0 0 370 248" role="img" aria-label="Чертёж к заданию 2: прямоугольник ABCD">
+      \x3C!-- Подсветка △DAP и △APB -->
+      <polygon points="${s},${r} ${o},${i} ${a},${r}" fill="var(--svg-tint-2)" />
+      <polygon points="${s},${i} ${o},${i} ${s},${r}" fill="var(--svg-tint-1)" />
+
+      \x3C!-- Прямоугольник -->
+      <rect x="${s}" y="${i}" width="${a-s}" height="${r-i}" fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" />
+
+      \x3C!-- Отрезки AP и PB -->
+      <line x1="${s}" y1="${r}" x2="${o}" y2="${i}" stroke="var(--svg-stroke)" stroke-width="2.4" />
+      <line x1="${a}" y1="${r}" x2="${o}" y2="${i}" stroke="var(--svg-stroke)" stroke-width="2.4" />
+
+      \x3C!-- Точка P -->
+      <circle cx="${o}" cy="${i}" r="4.2" fill="var(--svg-accent)" />
+
+      \x3C!-- Вершины -->
+      <text x="${s-18}" y="${i+4}" class="svg-vertex">D</text>
+      <text x="${o-5}" y="${i-12}" class="svg-vertex">P</text>
+      <text x="${a+10}" y="${i+4}" class="svg-vertex">C</text>
+      <text x="${s-16}" y="${r+20}" class="svg-vertex">A</text>
+      <text x="${a+8}" y="${r+20}" class="svg-vertex">B</text>
+
+      \x3C!-- Подписи размеров -->
+      <text x="${(o+a)/2}" y="${i-12}" text-anchor="middle" class="svg-dim">${t} см</text>
+      <text x="${a+12}" y="${(i+r)/2+6}" class="svg-dim">${n} см</text>
+
+      \x3C!-- Вопрос в △DAP -->
+      <text x="${s+48}" y="${i+56}" class="svg-area-label">?</text>
+    </svg>
+  `}function St(e){const{a:t,b:n}=e.params,s=n/t,a=148,i=Math.max(76,Math.round(a*s)),r=258,o=304,l=r-a,d=o-a,u=r-i,h=d-i;return`
+    <svg class="geo-svg" viewBox="0 0 330 340" role="img" aria-label="Чертёж к заданию 3: два квадрата и треугольник BDP">
+      \x3C!-- Закрашенный треугольник BDP -->
+      <polygon points="${r},${h} ${l},${o} ${u},${d}" fill="var(--svg-shaded)" stroke="var(--svg-stroke)" stroke-width="2.4" />
+
+      \x3C!-- Большой квадрат RQCD -->
+      <rect x="${l}" y="${d}" width="${a}" height="${a}" fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" />
+
+      \x3C!-- Малый квадрат ABQP -->
+      <rect x="${u}" y="${h}" width="${i}" height="${i}" fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" />
+
+      \x3C!-- Повторная обводка сторон △BDP поверх -->
+      <polygon points="${r},${h} ${l},${o} ${u},${d}" fill="none" stroke="var(--svg-accent)" stroke-width="2.6" />
+
+      \x3C!-- Вершины -->
+      <text x="${u-18}" y="${h+4}" class="svg-vertex">A</text>
+      <text x="${r+10}" y="${h+4}" class="svg-vertex">B</text>
+      <text x="${l-20}" y="${d+6}" class="svg-vertex">R</text>
+      <text x="${u-16}" y="${d-8}" class="svg-vertex">P</text>
+      <text x="${r+10}" y="${d+6}" class="svg-vertex">Q</text>
+      <text x="${l-18}" y="${o+14}" class="svg-vertex">D</text>
+      <text x="${r+10}" y="${o+14}" class="svg-vertex">C</text>
+
+      \x3C!-- Размеры сторон квадратов -->
+      <text x="${(l+r)/2}" y="${o+26}" text-anchor="middle" class="svg-dim">${t} см</text>
+      <text x="${r+14}" y="${(h+d)/2+5}" class="svg-dim">${n} см</text>
+    </svg>
+  `}function Bt(e){const{ad:t}=e.params,n=64,s=324,a=34,i=216,r=(n+s)/2,o=i-(s-r)*.85;return`
+    <svg class="geo-svg" viewBox="0 0 368 258" role="img" aria-label="Чертёж к заданию 4: прямоугольник ABCD и треугольник AEF">
+      \x3C!-- Подсветка △AEF -->
+      <polygon points="${n},${a} ${r},${i} ${s},${o}" fill="var(--svg-shaded)" />
+
+      \x3C!-- Прямоугольник ABCD -->
+      <rect x="${n}" y="${a}" width="${s-n}" height="${i-a}" fill="none" stroke="var(--svg-stroke)" stroke-width="2.6" />
+
+      \x3C!-- Треугольник AEF -->
+      <polygon points="${n},${a} ${r},${i} ${s},${o}" fill="none" stroke="var(--svg-accent)" stroke-width="2.6" />
+
+      \x3C!-- Засечки равенства DE = CE = FC -->
+      <line x1="${(n+r)/2}" y1="${i-7}" x2="${(n+r)/2}" y2="${i+7}" stroke="var(--svg-accent)" stroke-width="2.4" />
+      <line x1="${(r+s)/2}" y1="${i-7}" x2="${(r+s)/2}" y2="${i+7}" stroke="var(--svg-accent)" stroke-width="2.4" />
+      <line x1="${s-7}" y1="${(o+i)/2}" x2="${s+7}" y2="${(o+i)/2}" stroke="var(--svg-accent)" stroke-width="2.4" />
+
+      \x3C!-- Точки E и F -->
+      <circle cx="${r}" cy="${i}" r="4" fill="var(--svg-accent)" />
+      <circle cx="${s}" cy="${o}" r="4" fill="var(--svg-accent)" />
+
+      \x3C!-- Вершины -->
+      <text x="${n-18}" y="${a+4}" class="svg-vertex">A</text>
+      <text x="${s+10}" y="${a+4}" class="svg-vertex">B</text>
+      <text x="${n-18}" y="${i+16}" class="svg-vertex">D</text>
+      <text x="${r-5}" y="${i+22}" class="svg-vertex">E</text>
+      <text x="${s+10}" y="${i+16}" class="svg-vertex">C</text>
+      <text x="${s+10}" y="${o+6}" class="svg-vertex">F</text>
+
+      \x3C!-- Размер AD -->
+      <text x="${n-12}" y="${(a+i)/2+5}" text-anchor="end" class="svg-dim">${t} см</text>
+      <text x="${n+104}" y="${a+90}" class="svg-area-label">?</text>
+    </svg>
+  `}function At(e){const t=e.params.cubes,n=28,s=16,a=32,i=(v,g,f)=>({px:(v-f)*n,py:(v+f)*s-g*a}),r=[...t].sort((v,g)=>{const f=v[0]+v[2],w=g[0]+g[2];return f!==w?f-w:v[1]!==g[1]?v[1]-g[1]:v[0]-g[0]});let o=1/0,l=-1/0,d=1/0,u=-1/0;for(const[v,g,f]of r){const w=[i(v,g,f),i(v+1,g,f),i(v,g,f+1),i(v+1,g,f+1),i(v,g+1,f),i(v+1,g+1,f),i(v,g+1,f+1),i(v+1,g+1,f+1)];for(const x of w)x.px<o&&(o=x.px),x.px>l&&(l=x.px),x.py<d&&(d=x.py),x.py>u&&(u=x.py)}const h=76,b=52,p=58,$=o-h,C=d-b,gt=l-o+h*2,ft=u-d+b+p,H=(o+l)/2,bt=r.map(([v,g,f])=>{const w=i(v,g+1,f),x=i(v+1,g+1,f),A=i(v+1,g+1,f+1),B=i(v,g+1,f+1),R=i(v+1,g,f),P=i(v+1,g,f+1),Q=i(v,g,f+1),M=W=>W.map(N=>`${N.px.toFixed(1)},${N.py.toFixed(1)}`).join(" ");return`
+        <g class="iso-cube">
+          \x3C!-- Левая (передняя) грань -->
+          <polygon points="${M([B,A,P,Q])}" fill="var(--cube-front)" stroke="var(--cube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+          \x3C!-- Правая (боковая) грань -->
+          <polygon points="${M([A,x,R,P])}" fill="var(--cube-side)" stroke="var(--cube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+          \x3C!-- Верхняя грань -->
+          <polygon points="${M([w,x,A,B])}" fill="var(--cube-top)" stroke="var(--cube-stroke)" stroke-width="1.6" stroke-linejoin="round" />
+        </g>
+      `}).join(""),q=(v,g,f,w)=>{const x=Math.atan2(w-g,f-v),A=9,B=4.5,R=f-A*Math.cos(x),P=w-A*Math.sin(x),Q=R-B*Math.sin(x),M=P+B*Math.cos(x),W=R+B*Math.sin(x),N=P-B*Math.cos(x);return`
+      <line x1="${v.toFixed(1)}" y1="${g.toFixed(1)}" x2="${R.toFixed(1)}" y2="${P.toFixed(1)}" stroke="var(--svg-accent)" stroke-width="2.6" stroke-linecap="round" />
+      <polygon points="${f.toFixed(1)},${w.toFixed(1)} ${Q.toFixed(1)},${M.toFixed(1)} ${W.toFixed(1)},${N.toFixed(1)}" fill="var(--svg-accent)" />
+    `};return`
+    <svg class="geo-svg geo-svg-iso" viewBox="${$.toFixed(1)} ${C.toFixed(1)} ${gt.toFixed(1)} ${ft.toFixed(1)}" role="img" aria-label="Пространственная фигура из кубиков">
+      ${bt}
+
+      \x3C!-- Стрелка: Вид сверху -->
+      ${q(H,d-30,H,d-6)}
+      <text x="${H}" y="${d-36}" text-anchor="middle" class="svg-view-lbl">Вид сверху</text>
+
+      \x3C!-- Стрелка: Вид спереди (слева-снизу, смотрит ↗) -->
+      ${q(o-24,u+20,o+9,u+1)}
+      <text x="${o-18}" y="${u+40}" text-anchor="middle" class="svg-view-lbl">Вид спереди</text>
+
+      \x3C!-- Стрелка: Вид сбоку (справа-снизу, смотрит ↖) -->
+      ${q(l+24,u+20,l-9,u+1)}
+      <text x="${l+18}" y="${u+40}" text-anchor="middle" class="svg-view-lbl">Вид сбоку</text>
+    </svg>
+  `}function st(e){switch(e.id){case 1:return Tt(e);case 2:return Ct(e);case 3:return St(e);case 4:return Bt(e);case 5:return At(e);default:return""}}function nt(e){switch(e.id){case 1:return`
+        <p>На рисунке изображён прямоугольник <b>ABCD</b> со сторонами <b>AB = ${e.params.ab} см</b> и <b>AD = ${e.params.ad} см</b>. На стороне <b>AD</b> отмечены точки <b>P</b> и <b>Q</b> так, что выполняется равенство <b>AP = PQ = QD</b>.</p>
+        <p>Площади треугольников <b>PAB</b>, <b>QPB</b> и <b>DQB</b> обозначены соответственно <b>S₁</b>, <b>S₂</b> и <b>S₃</b>. Сравните площади этих треугольников, выберите обоснование и найдите площадь каждого из них.</p>
+      `;case 2:return`
+        <p>На рисунке изображён прямоугольник <b>ABCD</b>. На его стороне <b>DC</b> отмечена точка <b>P</b>. Известно, что <b>PC = ${e.params.pc} см</b>, <b>BC = ${e.params.bc} см</b>, а площадь треугольника <b>APB</b> в <b>${e.params.k}</b> ${Pt(e.params.k)} больше площади треугольника <b>PBC</b>.</p>
+        <p>Найдите площадь треугольника <b>DAP</b>.</p>
+      `;case 3:return`
+        <p>Два квадрата со сторонами <b>${e.params.a} см</b> и <b>${e.params.b} см</b> расположены так, как показано на рисунке.</p>
+        <p>Найдите площадь закрашенного треугольника <b>BDP</b>.</p>
+      `;case 4:return`
+        <p>Для фигуры, изображённой на рисунке, известно следующее:</p>
+        <ul class="task-bullets">
+          <li><b>ABCD</b> — прямоугольник, площадь которого равна <b>${e.params.areaTotal} см²</b>;</li>
+          <li><b>FC = CE = DE</b>;</li>
+          <li><b>AD = ${e.params.ad} см</b>.</li>
+        </ul>
+        <p>Найдите площадь треугольника <b>AEF</b>.</p>
+      `;case 5:return`
+        <p>Изобразите на квадратной сетке <b>вид сверху</b>, <b>вид спереди</b> и <b>вид сбоку</b> данной пространственной фигуры (состоит из ${e.params.cubeCount} единичных кубиков).</p>
+      `;default:return""}}function Pt(e){return e===2||e===3||e===4?"раза":"раз"}class at{constructor(t,n={}){this.canvas=t,this.ctx=t.getContext("2d",{desynchronized:!0})||t.getContext("2d"),this.committedCanvas=document.createElement("canvas"),this.committedCtx=this.committedCanvas.getContext("2d"),this.strokesByKey=new Map,this.currentKey="v1-t1",this.onDrawActivity=n.onDrawActivity||null,this.tool="pen",this.color=n.defaultColor||"#1d4ed8",this.width=n.defaultWidth||3.8,this.isDrawing=!1,this.activePointerId=null,this.currentStroke=null,this.lastRenderedIdx=0,this.rafId=null,this.pendingLineRedraw=!1,this.cssWidth=800,this.cssHeight=600,this.dpr=1,this._bindEvents(),this._observeResize(),this.resize()}getStrokes(t=this.currentKey){return this.strokesByKey.has(t)||this.strokesByKey.set(t,[]),this.strokesByKey.get(t)}setKey(t){this.currentKey!==t&&(this.currentKey=t,this.isDrawing=!1,this.activePointerId=null,this.currentStroke=null,this.rebuildCommitted())}setTool(t){this.tool=t}setColor(t){this.color=t,this.tool==="eraser"&&(this.tool="pen")}setWidth(t){this.width=t}undo(){const t=this.getStrokes();return t.length>0?(t.pop(),this.rebuildCommitted(),!0):!1}clearCurrent(){this.strokesByKey.set(this.currentKey,[]),this.currentStroke=null,this.rebuildCommitted()}_observeResize(){if(typeof ResizeObserver>"u")return;let t=null;this._ro=new ResizeObserver(()=>{t&&clearTimeout(t),t=setTimeout(()=>this.resize(),40)}),this._ro.observe(this.canvas)}resize(){const t=this.canvas.getBoundingClientRect();if(t.width<10||t.height<10)return;const n=t.width>1100?1.5:2,s=Math.min(window.devicePixelRatio||1,n),a=Math.round(t.width*s),i=Math.round(t.height*s);this.canvas.width===a&&this.canvas.height===i&&Math.abs(this.cssWidth-t.width)<1&&Math.abs(this.cssHeight-t.height)<1||(this.cssWidth=t.width,this.cssHeight=t.height,this.dpr=s,this.canvas.width=a,this.canvas.height=i,this.ctx.setTransform(s,0,0,s,0,0),this.committedCanvas.width=a,this.committedCanvas.height=i,this.committedCtx.setTransform(s,0,0,s,0,0),this.rebuildCommitted())}_getNormalizedPoint(t,n){const s=(t.clientX-n.left)/Math.max(1,n.width),a=(t.clientY-n.top)/Math.max(1,n.height);return{x:Math.max(0,Math.min(1,s)),y:Math.max(0,Math.min(1,a))}}_bindEvents(){this.canvas.addEventListener("pointerdown",n=>{if(n.button!==0&&n.pointerType==="mouse"||this.isDrawing&&this.activePointerId!==null)return;n.preventDefault();const s=this.canvas.getBoundingClientRect();(Math.abs(s.width-this.cssWidth)>2||Math.abs(s.height-this.cssHeight)>2)&&this.resize();try{this.canvas.setPointerCapture(n.pointerId)}catch{}this.isDrawing=!0,this.activePointerId=n.pointerId,this.onDrawActivity?.();const a=this._getNormalizedPoint(n,s);this.currentStroke={tool:this.tool,color:this.color,width:this.tool==="eraser"?Math.max(22,this.width*5.2):this.width,points:[a]},this.lastRenderedIdx=0,this.tool!=="line"?this._drawDot(this.ctx,a,this.currentStroke):this._scheduleLinePreview()},{passive:!1}),this.canvas.addEventListener("pointermove",n=>{if(!this.isDrawing||n.pointerId!==this.activePointerId||!this.currentStroke)return;n.preventDefault();const s=this.canvas.getBoundingClientRect(),a=typeof n.getCoalescedEvents=="function"?n.getCoalescedEvents():[n],i=a&&a.length>0?a:[n];if(this.currentStroke.tool==="line"){const l=i[i.length-1],d=this._getNormalizedPoint(l,s);this.currentStroke.points.length===1?this.currentStroke.points.push(d):this.currentStroke.points[1]=d,this._scheduleLinePreview();return}const r=this.currentStroke.points;let o=!1;for(const l of i){const d=this._getNormalizedPoint(l,s),u=r[r.length-1],h=(d.x-u.x)*this.cssWidth,b=(d.y-u.y)*this.cssHeight;h*h+b*b>=3.2&&(r.push(d),o=!0)}o&&this._renderIncrementalSegments()},{passive:!1});const t=n=>{if(!(!this.isDrawing||n.pointerId!==this.activePointerId)){if(this.isDrawing=!1,this.activePointerId=null,this.rafId&&(cancelAnimationFrame(this.rafId),this.rafId=null,this.pendingLineRedraw=!1),this.currentStroke&&this.currentStroke.points.length>0){const s=this.currentStroke;this.getStrokes().push(s),this._drawFullStroke(this.committedCtx,s),this._blitCommittedToVisible()}this.currentStroke=null,this.lastRenderedIdx=0}};this.canvas.addEventListener("pointerup",t),this.canvas.addEventListener("pointercancel",t)}_scheduleLinePreview(){this.pendingLineRedraw||(this.pendingLineRedraw=!0,this.rafId=requestAnimationFrame(()=>{this.pendingLineRedraw=!1,this.rafId=null,this._blitCommittedToVisible(),this.currentStroke&&this._drawFullStroke(this.ctx,this.currentStroke)}))}_configureCtx(t,n){t.lineCap="round",t.lineJoin="round",t.lineWidth=n.width,n.tool==="eraser"?(t.globalCompositeOperation="destination-out",t.strokeStyle="rgba(0,0,0,1)",t.fillStyle="rgba(0,0,0,1)"):(t.globalCompositeOperation="source-over",t.strokeStyle=n.color,t.fillStyle=n.color)}_drawDot(t,n,s){t.save(),this._configureCtx(t,s),t.beginPath(),t.arc(n.x*this.cssWidth,n.y*this.cssHeight,s.width/2,0,Math.PI*2),t.fill(),t.restore()}_renderIncrementalSegments(){const t=this.currentStroke,n=t.points;if(n.length<2)return;const s=this.ctx,a=this.cssWidth,i=this.cssHeight;s.save(),this._configureCtx(s,t),s.beginPath();const r=Math.max(1,this.lastRenderedIdx);for(let o=r;o<n.length;o++){const l=n[o-1],d=n[o];if(o===1){s.moveTo(l.x*a,l.y*i);const u=(l.x+d.x)*.5*a,h=(l.y+d.y)*.5*i;s.lineTo(u,h)}else{const u=n[o-2],h=(u.x+l.x)*.5*a,b=(u.y+l.y)*.5*i,p=(l.x+d.x)*.5*a,$=(l.y+d.y)*.5*i;s.moveTo(h,b),s.quadraticCurveTo(l.x*a,l.y*i,p,$)}}s.stroke(),s.restore(),this.lastRenderedIdx=n.length}_drawFullStroke(t,n){const s=n.points;if(!s||s.length===0)return;const a=this.cssWidth,i=this.cssHeight;if(t.save(),this._configureCtx(t,n),s.length===1)t.beginPath(),t.arc(s[0].x*a,s[0].y*i,n.width/2,0,Math.PI*2),t.fill();else if(n.tool==="line")t.beginPath(),t.moveTo(s[0].x*a,s[0].y*i),t.lineTo(s[s.length-1].x*a,s[s.length-1].y*i),t.stroke();else{t.beginPath(),t.moveTo(s[0].x*a,s[0].y*i);for(let o=1;o<s.length-1;o++){const l=(s[o].x+s[o+1].x)*.5*a,d=(s[o].y+s[o+1].y)*.5*i;t.quadraticCurveTo(s[o].x*a,s[o].y*i,l,d)}const r=s[s.length-1];t.lineTo(r.x*a,r.y*i),t.stroke()}t.restore()}_blitCommittedToVisible(){!this.canvas.width||!this.committedCanvas.width||(this.ctx.save(),this.ctx.globalCompositeOperation="source-over",this.ctx.setTransform(1,0,0,1,0,0),this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height),this.ctx.drawImage(this.committedCanvas,0,0),this.ctx.restore())}rebuildCommitted(){this.committedCtx.save(),this.committedCtx.setTransform(1,0,0,1,0,0),this.committedCtx.clearRect(0,0,this.committedCanvas.width,this.committedCanvas.height),this.committedCtx.restore();const t=this.getStrokes();for(const n of t)this._drawFullStroke(this.committedCtx,n);this._blitCommittedToVisible()}}const c={activeTab:"exam",theme:localStorage.getItem("sor4-theme")||"light",variant:et(),examInputs:{},examResults:{},trainerTaskId:1,trainerTask:null,trainerInput:null,trainerResult:null,trainerStreak:0,trainerSolved:0,boardTaskId:1,diagramDrawEnabled:!1,showT5Template:!0,lastActiveCanvas:"notebook"};c.trainerTask=O(1);it();V();function z(e){return e===1?{relation:"",reason:"",eachArea:""}:e===5?{top:new Set,front:new Set,side:new Set,mobileView:"all"}:""}function it(){c.examInputs={},c.examResults={};for(const e of c.variant.tasks)c.examInputs[e.id]=z(e.id)}function V(){c.trainerInput=z(c.trainerTaskId),c.trainerResult=null}function rt(){document.documentElement.setAttribute("data-theme",c.theme);const e=document.getElementById("themeToggle");e&&(e.textContent=c.theme==="dark"?"☀️":"🌙")}rt();document.getElementById("themeToggle").addEventListener("click",()=>{c.theme=c.theme==="dark"?"light":"dark",localStorage.setItem("sor4-theme",c.theme),rt()});const ot=document.querySelectorAll(".tab-btn");function ct(e){c.activeTab=e,ot.forEach(t=>t.classList.toggle("active",t.dataset.tab===e)),document.querySelectorAll(".view-section").forEach(t=>{t.classList.toggle("active",t.id===`view-${e}`)}),e==="board"&&(_(),requestAnimationFrame(()=>{k?.resize(),y?.resize()}))}ot.forEach(e=>{e.addEventListener("click",()=>ct(e.dataset.tab))});function Lt(e,t=null){if(t){const n=c.variant.tasks.findIndex(s=>s.id===e);n!==-1&&(c.variant.tasks[n]=t,c.examInputs[e]=z(e),delete c.examResults[e],E())}c.boardTaskId=e,ct("board")}function lt(e,t,n,s){const a=n?n.isFull?"status-ok":"status-err":"",i=`${e.points} ${e.points===4?"балла":"баллов"}`,r=e.id===5;return`
+    <article class="task-card ${a}" data-card-mode="${s}" data-task-id="${e.id}">
+      <div class="task-head">
+        <div class="task-head-left">
+          <span class="task-num-badge">Задание ${e.id}</span>
+          <span class="task-points">${i}</span>
+        </div>
+        <div class="task-head-right">
+          <button class="btn btn-board-link" data-action="to-board" data-task-id="${e.id}" data-mode="${s}">
+            🧑‍🏫 На доску
+          </button>
+          ${s==="trainer"?'<button class="btn btn-xs btn-secondary" data-action="trainer-next">🎲 Новая задача</button>':""}
+        </div>
+      </div>
+
+      <div class="task-body ${r?"task-body-stack":""}">
+        <div class="task-statement">
+          ${nt(e)}
+        </div>
+        <div class="task-diagram">
+          ${st(e)}
+        </div>
+      </div>
+
+      <div class="answer-box">
+        ${Ft(e,t,n,s)}
+        <div class="answer-row">
+          <button class="btn btn-primary btn-xs" data-action="check-one" data-task-id="${e.id}" data-mode="${s}">
+            ✅ Проверить
+          </button>
+          ${Dt(n)}
+        </div>
+      </div>
+    </article>
+  `}function Dt(e){return e?e.isFull?`<span class="feedback-pill feedback-ok">✅ Верно! (+${e.earned} из ${e.max} б.)</span>`:e.earned>0?`<span class="feedback-pill feedback-part">⚠️ Частично верно: ${e.earned} из ${e.max} б. Проверь ещё раз!</span>`:`<span class="feedback-pill feedback-err">❌ Неверно (0 из ${e.max} б.). Попробуй ещё раз!</span>`:""}function Ft(e,t,n,s){if(e.id===1)return`
+      <div>
+        <div class="answer-label" style="margin-bottom:6px">1) Сравните площади S₁, S₂ и S₃:</div>
+        <div class="choice-group">
+          ${e.compareOptions.map(a=>`
+            <button type="button" class="choice-btn ${t.relation===a.id?"selected":""}"
+              data-action="t1-rel" data-val="${a.id}" data-mode="${s}">
+              ${a.label}
+            </button>`).join("")}
+        </div>
+      </div>
+
+      <div>
+        <div class="answer-label" style="margin-bottom:6px">2) Выберите верное обоснование:</div>
+        <div class="reason-group">
+          ${e.reasonOptions.map(a=>`
+            <button type="button" class="choice-btn ${t.reason===a.id?"selected":""}"
+              data-action="t1-reason" data-val="${a.id}" data-mode="${s}">
+              ${a.label}
+            </button>`).join("")}
+        </div>
+      </div>
+
+      <div class="answer-row">
+        <label class="answer-label" for="inp-${s}-1">3) Площадь каждого треугольника (S₁ = S₂ = S₃):</label>
+        <input id="inp-${s}-1" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*"
+          placeholder="число" value="${Y(t.eachArea)}"
+          data-action="num-input" data-task-id="1" data-mode="${s}" />
+        <span class="unit-label">см²</span>
+      </div>
+    `;if(e.id===2||e.id===3||e.id===4){const a={2:"Ответ: S(△DAP) =",3:"Ответ: S(△BDP) =",4:"Ответ: S(△AEF) ="};return`
+      <div class="answer-row">
+        <label class="answer-label" for="inp-${s}-${e.id}">${a[e.id]}</label>
+        <input id="inp-${s}-${e.id}" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*"
+          placeholder="число" value="${Y(t)}"
+          data-action="num-input" data-task-id="${e.id}" data-mode="${s}" />
+        <span class="unit-label">см²</span>
+      </div>
+    `}if(e.id===5){const a=t.mobileView||"all",i=[{key:"top",title:"⬇ Вид сверху"},{key:"front",title:"↗ Вид спереди"},{key:"side",title:"↖ Вид сбоку"}],r=a==="all"?"":`mobile-single-${a}`;return`
+      <div class="t5-layout">
+        <div class="t5-mobile-tabs">
+          <button type="button" class="t5-mtab ${a==="all"?"active":""}" data-action="t5-mview" data-val="all" data-mode="${s}">Все 3</button>
+          <button type="button" class="t5-mtab ${a==="top"?"active":""}" data-action="t5-mview" data-val="top" data-mode="${s}">Сверху</button>
+          <button type="button" class="t5-mtab ${a==="front"?"active":""}" data-action="t5-mview" data-val="front" data-mode="${s}">Спереди</button>
+          <button type="button" class="t5-mtab ${a==="side"?"active":""}" data-action="t5-mview" data-val="side" data-mode="${s}">Сбоку</button>
+        </div>
+
+        <div class="views-grids-row ${r}">
+          ${i.map(o=>{const l=n?.details?n.details[`${o.key}Ok`]:null,d=l===!0?"view-ok":l===!1?"view-err":"",u=t[o.key];let h="";for(let b=0;b<5;b++)for(let p=0;p<5;p++){const $=`${b},${p}`,C=u.has($)?"filled":"";h+=`<div class="paint-cell ${C}" data-cell="${$}" data-view="${o.key}" data-mode="${s}"></div>`}return`
+                <div class="view-grid-card ${d}" data-view="${o.key}">
+                  <div class="view-grid-head">
+                    <span>${o.title}</span>
+                    <button type="button" class="clear-grid-btn" data-action="clear-grid" data-view="${o.key}" data-mode="${s}">Очистить</button>
+                  </div>
+                  <div class="paint-grid" data-paint-grid="${o.key}" data-mode="${s}">
+                    ${h}
+                  </div>
+                </div>
+              `}).join("")}
+        </div>
+      </div>
+    `}return""}function Y(e){return String(e??"").replace(/"/g,"&quot;")}function E(){document.getElementById("variantBadge").textContent=`Вариант №${c.variant.variantNumber}`;const e=document.getElementById("examTasksContainer");e.innerHTML=c.variant.tasks.map(t=>lt(t,c.examInputs[t.id],c.examResults[t.id],"exam")).join(""),Rt()}function Rt(){const e=document.getElementById("examScoreBanner"),t=Object.keys(c.examResults).length;if(t===0){e.classList.add("hidden");return}let n=0;for(const r of c.variant.tasks)c.examResults[r.id]&&(n+=c.examResults[r.id].earned);const s=Math.round(n/25*100);let a=2,i="score-low";s>=85?(a=5,i="score-high"):s>=65?(a=4,i="score-high"):s>=40&&(a=3,i="score-mid"),e.className=`score-banner ${i}`,e.innerHTML=`
+    <div>
+      <div class="score-main">Результат: ${n} из 25 баллов (${s}%)</div>
+      <div class="score-sub">Проверено заданий: ${t} из 5 · Ориентировочная оценка: <b>${a}</b></div>
+    </div>
+    <button class="btn btn-secondary btn-xs" id="btnRetryBanner">🎲 Новый вариант</button>
+  `,document.getElementById("btnRetryBanner")?.addEventListener("click",X)}function X(){c.variant=et(c.variant),it(),E(),c.activeTab==="board"&&_(),window.scrollTo({top:0,behavior:"smooth"})}function dt(){for(const e of c.variant.tasks)c.examResults[e.id]=j(e,c.examInputs[e.id]);E(),window.scrollTo({top:0,behavior:"smooth"})}document.getElementById("btnNewVariant").addEventListener("click",X);document.getElementById("btnNewVariantBottom").addEventListener("click",X);document.getElementById("btnCheckAll").addEventListener("click",dt);document.getElementById("btnCheckAllBottom").addEventListener("click",dt);function S(){document.getElementById("trainerStreak").textContent=`🔥 Серия: ${c.trainerStreak}`,document.getElementById("trainerSolved").textContent=`Решено: ${c.trainerSolved}`,document.querySelectorAll("#trainerSelector .num-pill").forEach(t=>{t.classList.toggle("active",Number(t.dataset.taskId)===c.trainerTaskId)});const e=document.getElementById("trainerCardContainer");e.innerHTML=lt(c.trainerTask,c.trainerInput,c.trainerResult,"trainer")}document.getElementById("trainerSelector").addEventListener("click",e=>{const t=e.target.closest(".num-pill");t&&(c.trainerTaskId=Number(t.dataset.taskId),c.trainerTask=O(c.trainerTaskId),V(),S())});function D(e,t){return e==="exam"?c.examInputs[t]:c.trainerInput}function Mt(e){const t=e.target.closest("[data-action]");if(!t)return;const n=t.dataset.action,s=t.dataset.mode;if(n==="to-board"){const a=Number(t.dataset.taskId);Lt(a,s==="trainer"?c.trainerTask:null);return}if(n==="trainer-next"){c.trainerTask=O(c.trainerTaskId,c.trainerTask.sig),V(),S();return}if(n==="t1-rel"){const a=D(s,1);a.relation=t.dataset.val,s==="exam"?E():S();return}if(n==="t1-reason"){const a=D(s,1);a.reason=t.dataset.val,s==="exam"?E():S();return}if(n==="t5-mview"){const a=D(s,5);a.mobileView=t.dataset.val,s==="exam"?E():S();return}if(n==="clear-grid"){D(s,5)[t.dataset.view].clear(),s==="exam"?(delete c.examResults[5],E()):(c.trainerResult=null,S());return}if(n==="check-one"){const a=Number(t.dataset.taskId);if(s==="exam"){const i=c.variant.tasks.find(r=>r.id===a);c.examResults[a]=j(i,c.examInputs[a]),E()}else{const i=j(c.trainerTask,c.trainerInput),r=c.trainerResult?.isFull;c.trainerResult=i,i.isFull&&!r?(c.trainerStreak++,c.trainerSolved++):i.isFull||(c.trainerStreak=0),S()}}}function _t(e){const t=e.target.closest('[data-action="num-input"]');if(!t)return;const n=t.value.replace(/[^\d]/g,"");t.value!==n&&(t.value=n);const s=t.dataset.mode,a=Number(t.dataset.taskId);s==="exam"?a===1?c.examInputs[1].eachArea=n:c.examInputs[a]=n:a===1?c.trainerInput.eachArea=n:c.trainerInput=n}function Nt(e){if(e.key!=="Enter")return;const t=e.target.closest('[data-action="num-input"]');if(!t)return;const n=t.dataset.mode,s=Number(t.dataset.taskId);document.querySelector(`[data-action="check-one"][data-mode="${n}"][data-task-id="${s}"]`)?.click()}let T=null;function Ot(e){const t=e.target.closest(".paint-cell");if(!t)return;e.preventDefault();const n=t.dataset.mode,s=t.dataset.view,a=t.dataset.cell,r=D(n,5)[s],o=!r.has(a);T={mode:n,view:s,willFill:o,pointerId:e.pointerId},ht(t,r,a,o)}function zt(e){if(!T||e.pointerId!==T.pointerId)return;const n=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".paint-cell");if(!n||n.dataset.mode!==T.mode||n.dataset.view!==T.view)return;const s=D(T.mode,5);ht(n,s[T.view],n.dataset.cell,T.willFill)}function ut(){T=null}function ht(e,t,n,s){s?(t.add(n),e.classList.add("filled")):(t.delete(n),e.classList.remove("filled"))}document.getElementById("app").addEventListener("click",Mt);document.getElementById("app").addEventListener("input",_t);document.getElementById("app").addEventListener("keydown",Nt);document.getElementById("app").addEventListener("pointerdown",Ot);window.addEventListener("pointermove",zt);window.addEventListener("pointerup",ut);window.addEventListener("pointercancel",ut);const Ht=document.getElementById("notebookCanvas"),mt=document.getElementById("diagramOverlayCanvas"),k=new at(Ht,{defaultColor:"#1d4ed8",defaultWidth:3.8,onDrawActivity:()=>{c.lastActiveCanvas="notebook"}}),y=new at(mt,{defaultColor:"#dc2626",defaultWidth:3,onDrawActivity:()=>{c.lastActiveCanvas="diagram"}});function vt(){const e=c.boardTaskId===5,t=document.getElementById("btnBoardGrid5x5"),n=document.getElementById("notebookT5Template");t&&(t.classList.toggle("hidden",!e),t.classList.toggle("active",e&&c.showT5Template)),n&&n.classList.toggle("hidden",!(e&&c.showT5Template))}function _(){const e=c.variant.tasks.find(n=>n.id===c.boardTaskId)||c.variant.tasks[0];document.querySelectorAll("#boardTaskTabs .btab").forEach(n=>{n.classList.toggle("active",Number(n.dataset.btask)===e.id)}),document.getElementById("boardStatement").innerHTML=nt(e),document.getElementById("boardDiagramSvg").innerHTML=st(e),document.getElementById("notebookStamp").textContent=`Классная работа · СОР-4 (Вариант №${c.variant.variantNumber}) · Задание №${e.id}`;const t=`v${c.variant.variantNumber}-t${e.id}`;k.setKey(t),y.setKey(t),vt()}document.getElementById("boardTaskTabs").addEventListener("click",e=>{const t=e.target.closest(".btab");t&&(c.boardTaskId=Number(t.dataset.btask),_())});document.getElementById("btnBoardNewNums").addEventListener("click",()=>{const e=c.variant.tasks.findIndex(t=>t.id===c.boardTaskId);if(e!==-1){const t=c.variant.tasks[e];c.variant.tasks[e]=O(t.id,t.sig),c.examInputs[t.id]=z(t.id),delete c.examResults[t.id],E(),_(),k.clearCurrent(),y.clearCurrent()}});document.querySelectorAll(".board-toolbar [data-tool]").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.tool;k.setTool(t),y.setTool(t),document.querySelectorAll(".board-toolbar [data-tool]").forEach(n=>{n.classList.toggle("active",n===e)})})});document.querySelectorAll(".board-toolbar [data-color]").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.color;k.setColor(t),y.setColor(t),document.querySelectorAll(".board-toolbar [data-color]").forEach(n=>{n.classList.toggle("active",n===e)}),k.tool==="pen"&&document.querySelectorAll(".board-toolbar [data-tool]").forEach(n=>{n.classList.toggle("active",n.dataset.tool==="pen")})})});document.querySelectorAll(".board-toolbar [data-width]").forEach(e=>{e.addEventListener("click",()=>{const t=parseFloat(e.dataset.width);k.setWidth(t),y.setWidth(Math.max(2,t*.85)),document.querySelectorAll(".board-toolbar [data-width]").forEach(n=>{n.classList.toggle("active",n===e)})})});document.getElementById("btnBoardGrid5x5").addEventListener("click",()=>{c.showT5Template=!c.showT5Template,vt()});document.getElementById("btnBoardUndo").addEventListener("click",()=>{c.lastActiveCanvas==="diagram"?y.undo()||k.undo():k.undo()||y.undo()});document.getElementById("btnBoardClear").addEventListener("click",()=>{k.clearCurrent()});document.getElementById("btnToggleDiagramDraw").addEventListener("click",e=>{c.diagramDrawEnabled=!c.diagramDrawEnabled,e.currentTarget.classList.toggle("active",c.diagramDrawEnabled),mt.classList.toggle("drawing-enabled",c.diagramDrawEnabled),c.diagramDrawEnabled&&y.tool==="eraser"&&(y.setTool("pen"),k.setTool("pen"),document.querySelectorAll(".board-toolbar [data-tool]").forEach(t=>{t.classList.toggle("active",t.dataset.tool==="pen")})),y.resize()});document.getElementById("btnClearDiagramDraw").addEventListener("click",()=>{y.clearCurrent()});document.getElementById("btnBoardFullscreen").addEventListener("click",()=>{const e=document.getElementById("boardWorkspace");document.fullscreenElement?document.exitFullscreen?.().catch(()=>{}):e.requestFullscreen?.().catch(()=>{})});window.addEventListener("resize",()=>{c.activeTab==="board"&&(k.resize(),y.resize())});document.addEventListener("fullscreenchange",()=>{requestAnimationFrame(()=>{k.resize(),y.resize()})});E();S();_();</script>
+  <style rel="stylesheet" crossorigin>:root{--bg: #f1f5f9;--surface: #ffffff;--surface-2: #f8fafc;--border: #dbe3ee;--text: #0f172a;--text-muted: #475569;--accent: #2563eb;--accent-hover: #1d4ed8;--accent-soft: #dbeafe;--ok: #16a34a;--ok-bg: #dcfce7;--err: #dc2626;--err-bg: #fee2e2;--warn: #d97706;--warn-bg: #fef3c7;--svg-stroke: #0f172a;--svg-muted: #64748b;--svg-accent: #2563eb;--svg-accent-soft: rgba(37, 99, 235, .25);--svg-shaded: rgba(100, 116, 139, .28);--svg-tint-1: rgba(37, 99, 235, .08);--svg-tint-2: rgba(16, 185, 129, .08);--svg-tint-3: rgba(245, 158, 11, .09);--cube-top: #fde68a;--cube-front: #fb923c;--cube-side: #ea580c;--cube-stroke: #431407;--paper-bg: #ffffff;--paper-grid: rgba(59, 130, 246, .24);--paper-margin: rgba(239, 68, 68, .56);--radius: 14px;--shadow: 0 2px 10px rgba(15, 23, 42, .06)}[data-theme=dark]{--bg: #0b1120;--surface: #131c31;--surface-2: #1a2540;--border: #283552;--text: #f1f5f9;--text-muted: #94a3b8;--accent: #3b82f6;--accent-hover: #60a5fa;--accent-soft: rgba(59, 130, 246, .2);--ok: #22c55e;--ok-bg: rgba(34, 197, 94, .16);--err: #f87171;--err-bg: rgba(248, 113, 113, .16);--warn: #fbbf24;--warn-bg: rgba(251, 191, 36, .16);--svg-stroke: #e2e8f0;--svg-muted: #94a3b8;--svg-accent: #60a5fa;--svg-accent-soft: rgba(96, 165, 250, .28);--svg-shaded: rgba(148, 163, 184, .3);--svg-tint-1: rgba(59, 130, 246, .14);--svg-tint-2: rgba(16, 185, 129, .14);--svg-tint-3: rgba(245, 158, 11, .14);--cube-top: #fcd34d;--cube-front: #f97316;--cube-side: #c2410c;--cube-stroke: #1e293b;--paper-bg: #f8fafc;--paper-grid: rgba(59, 130, 246, .25);--paper-margin: rgba(239, 68, 68, .58)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-tap-highlight-color:transparent}.app-shell{min-height:100vh;display:flex;flex-direction:column}.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow);flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brand-badge{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:6px 10px;border-radius:10px;letter-spacing:.4px}.brand-text h1{font-size:16px;font-weight:800;line-height:1.2}.brand-sub{font-size:12px;color:var(--text-muted)}.main-tabs{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px;border:1px solid var(--border)}.tab-btn{border:none;background:transparent;color:var(--text-muted);font-weight:700;font-size:14px;padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px;transition:background .15s,color .15s}.tab-btn.active{background:var(--accent);color:#fff}.icon-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:18px;cursor:pointer}.view-section{display:none;max-width:1180px;width:100%;margin:0 auto;padding:18px 20px 44px}.view-section.active{display:block}.board-section{max-width:100%;padding:12px 16px 16px;flex:1}.board-section.active{display:flex;flex-direction:column}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:10px;font-weight:700;font-size:14px;padding:10px 16px;min-height:42px;cursor:pointer;transition:opacity .15s,background .15s}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-hover)}.btn-secondary{background:var(--surface-2);color:var(--text);border-color:var(--border)}.btn-secondary:hover{background:var(--accent-soft)}.btn-board-link{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:6px 12px;min-height:36px;font-size:13px}[data-theme=dark] .btn-board-link{background:#3b82f629;color:#93c5fd;border-color:#3b82f659}.btn-xs{padding:6px 10px;min-height:34px;font-size:13px}.btn-lg{padding:13px 22px;font-size:15px;min-height:48px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--border);color:var(--text-muted)}.pill-accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}.pill-int{background:var(--ok-bg);color:var(--ok);border-color:transparent}.pill-streak{background:var(--warn-bg);color:var(--warn);border-color:transparent}.exam-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.exam-meta,.exam-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.score-banner{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow)}.score-banner.hidden{display:none}.score-banner.score-high{border-color:var(--ok);background:var(--ok-bg)}.score-banner.score-mid{border-color:var(--warn);background:var(--warn-bg)}.score-banner.score-low{border-color:var(--err);background:var(--err-bg)}.score-main{font-size:20px;font-weight:800}.score-sub{font-size:14px;color:var(--text-muted)}.tasks-list{display:flex;flex-direction:column;gap:18px}.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}.task-card.status-ok{border-color:var(--ok)}.task-card.status-err{border-color:var(--err)}.task-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}.task-head-left{display:flex;align-items:center;gap:10px}.task-num-badge{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:8px}.task-points{font-size:13px;font-weight:700;color:var(--text-muted)}.task-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.task-body{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}.task-body-stack{grid-template-columns:1fr}.task-statement p{font-size:16px;margin-bottom:10px}.task-bullets{margin:6px 0 10px 22px;font-size:16px}.task-bullets li{margin-bottom:4px}.task-diagram{display:flex;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px}.geo-svg{width:100%;max-width:340px;height:auto;display:block}.geo-svg-iso{max-width:400px}.svg-vertex{font-size:17px;font-weight:800;font-style:italic;fill:var(--svg-stroke)}.svg-dim{font-size:15px;font-weight:800;fill:var(--svg-accent)}.svg-area-label{font-size:16px;font-weight:800;fill:var(--svg-accent)}.svg-view-lbl{font-size:14px;font-weight:800;fill:var(--svg-stroke)}.answer-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:12px}.answer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.answer-label{font-weight:700;font-size:15px}.num-input{width:130px;min-height:44px;padding:8px 12px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center}.num-input:focus{outline:none;border-color:var(--accent)}.unit-label{font-weight:700;font-size:16px;color:var(--text-muted)}.choice-group{display:flex;flex-wrap:wrap;gap:8px}.choice-btn{border:2px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;text-align:left}.choice-btn.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.reason-group{display:flex;flex-direction:column;gap:8px}.feedback-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px}.feedback-ok{background:var(--ok-bg);color:var(--ok)}.feedback-err{background:var(--err-bg);color:var(--err)}.feedback-part{background:var(--warn-bg);color:var(--warn)}.t5-layout{display:flex;flex-direction:column;gap:16px}.t5-mobile-tabs{display:none;gap:6px;flex-wrap:wrap}.t5-mtab{flex:1;min-height:38px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;font-weight:700;font-size:13px;cursor:pointer}.t5-mtab.active{background:var(--accent);color:#fff;border-color:var(--accent)}.views-grids-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.view-grid-card{background:var(--surface-2);border:2px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}.view-grid-card.view-ok{border-color:var(--ok)}.view-grid-card.view-err{border-color:var(--err)}.view-grid-head{width:100%;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px}.clear-grid-btn{border:none;background:transparent;color:var(--text-muted);font-size:12px;font-weight:700;cursor:pointer;padding:4px 6px}.clear-grid-btn:hover{color:var(--err)}.paint-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;max-width:210px;aspect-ratio:1;touch-action:none;user-select:none}.paint-cell{background:var(--surface);border:1.5px solid var(--border);border-radius:5px;cursor:pointer}.paint-cell.filled{background:var(--accent);border-color:var(--accent-hover)}.exam-bottom-bar{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.trainer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.trainer-selector{display:flex;gap:6px;flex-wrap:wrap}.num-pill{border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}.num-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}.trainer-stats{display:flex;gap:8px}.board-workspace{display:grid;grid-template-columns:390px 1fr;gap:12px;height:calc(100vh - 92px);min-height:620px;overscroll-behavior:none;user-select:none;-webkit-user-select:none}.board-workspace:fullscreen{background:var(--bg);padding:10px;height:100vh}.board-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;contain:layout style}.board-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.board-task-tabs{display:flex;gap:5px}.btab{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;font-size:14px;padding:8px 11px;border-radius:9px;cursor:pointer;min-height:42px;min-width:44px}.btab.active{background:var(--accent);color:#fff;border-color:var(--accent)}.board-statement{font-size:15px;line-height:1.45;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;user-select:text}.board-statement p{margin-bottom:6px}.board-statement p:last-child{margin-bottom:0}.board-statement .task-bullets{font-size:14.5px;margin-left:18px}.board-diagram-box{flex:1;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-height:240px}.board-diagram-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-size:13px;font-weight:700;color:var(--text-muted);border-bottom:1px solid var(--border);background:var(--surface)}.diagram-mini-tools{display:flex;gap:6px}.mini-tool-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer}.mini-tool-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}.board-diagram-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}.board-diagram-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.board-diagram-svg .geo-svg{max-width:340px;max-height:100%;width:auto;height:auto}.diagram-overlay-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.diagram-overlay-canvas.drawing-enabled{pointer-events:auto;cursor:crosshair}.board-notebook-pane{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;contain:layout style}.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);flex-wrap:wrap}.tool-group{display:flex;align-items:center;gap:6px}.tool-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;font-size:14px;padding:8px 13px;border-radius:10px;cursor:pointer;min-height:42px}.tool-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}.tool-btn.hidden{display:none}.btn-danger-soft:hover{background:var(--err-bg);color:var(--err);border-color:var(--err)}.color-dot{width:34px;height:34px;border-radius:50%;border:2.5px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px #ffffffbf}.color-dot.active{border-color:var(--text)}.width-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.width-btn span{display:block;border-radius:50%;background:var(--text)}.width-btn.active{border-color:var(--accent);background:var(--accent-soft)}.notebook-sheet-wrap{position:relative;flex:1;background-color:var(--paper-bg);background-image:linear-gradient(to right,var(--paper-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--paper-grid) 1px,transparent 1px);background-size:28px 28px;overflow:hidden;min-height:460px;contain:strict}.notebook-margin-line{position:absolute;top:0;bottom:0;left:56px;width:2px;background:var(--paper-margin);pointer-events:none;z-index:1}.notebook-header-stamp{position:absolute;top:8px;left:68px;font-size:14px;font-weight:700;color:#2563eb94;pointer-events:none;user-select:none;z-index:1}.notebook-t5-template{position:absolute;top:56px;left:84px;right:28px;display:flex;gap:28px;flex-wrap:wrap;pointer-events:none;user-select:none;z-index:1}.notebook-t5-template.hidden{display:none}.t5-tpl-card{display:flex;flex-direction:column;align-items:center;gap:6px}.t5-tpl-card span{font-size:14px;font-weight:800;color:#1e40afb8;background:#ffffffd9;padding:2px 8px;border-radius:6px}.t5-tpl-grid{width:140px;height:140px;border:2.5px solid rgba(37,99,235,.55);background-image:linear-gradient(to right,rgba(37,99,235,.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,99,235,.35) 1px,transparent 1px);background-size:28px 28px}.notebook-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}@media(max-width:960px){.board-workspace{grid-template-columns:1fr;height:auto;min-height:0}.board-sidebar{max-height:none}.notebook-sheet-wrap{min-height:440px}}@media(max-width:720px){.topbar{padding:10px 12px}.brand-sub{display:none}.main-tabs{width:100%;order:3}.tab-btn{flex:1;padding:8px 6px;font-size:12.5px}.view-section{padding:12px 10px 36px}.task-card{padding:14px}.task-body{grid-template-columns:1fr}.t5-mobile-tabs{display:flex}.views-grids-row{grid-template-columns:1fr}.views-grids-row.mobile-single-top .view-grid-card:not([data-view=top]),.views-grids-row.mobile-single-front .view-grid-card:not([data-view=front]),.views-grids-row.mobile-single-side .view-grid-card:not([data-view=side]){display:none}.paint-grid{max-width:260px}.notebook-margin-line{left:34px}.notebook-header-stamp{left:44px;font-size:12px}}</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">СОР-4</span>
+        <div class="brand-text">
+          <h1>Математика · 5 класс</h1>
+          <span class="brand-sub">Генератор заданий · Автопроверка · Доска учителя</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Режимы работы">
+        <button class="tab-btn active" data-tab="exam">📝 Вариант СОР-4</button>
+        <button class="tab-btn" data-tab="trainer">🎯 Тренажёр</button>
+        <button class="tab-btn" data-tab="board">🧑‍🏫 Доска учителя</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <!-- РЕЖИМ 1: Полный вариант СОР-4 (25 баллов) -->
+    <main id="view-exam" class="view-section active">
+      <div class="exam-toolbar">
+        <div class="exam-meta">
+          <span class="pill pill-accent" id="variantBadge">Вариант №1</span>
+          <span class="pill">5 заданий · 25 баллов</span>
+          <span class="pill pill-int">Только целые ответы</span>
+        </div>
+        <div class="exam-buttons">
+          <button id="btnNewVariant" class="btn btn-secondary">🎲 Новый вариант</button>
+          <button id="btnCheckAll" class="btn btn-primary">✅ Проверить всю работу</button>
+        </div>
+      </div>
+
+      <div id="examScoreBanner" class="score-banner hidden"></div>
+
+      <div id="examTasksContainer" class="tasks-list"></div>
+
+      <div class="exam-bottom-bar">
+        <button id="btnCheckAllBottom" class="btn btn-primary btn-lg">✅ Проверить всю работу (25 баллов)</button>
+        <button id="btnNewVariantBottom" class="btn btn-secondary btn-lg">🎲 Сгенерировать новый вариант</button>
+      </div>
+    </main>
+
+    <!-- РЕЖИМ 2: Тренажёр по отдельным номерам -->
+    <main id="view-trainer" class="view-section">
+      <div class="trainer-header">
+        <div class="trainer-selector" id="trainerSelector">
+          <button class="num-pill active" data-task-id="1">№1 · Площади в прям-ке</button>
+          <button class="num-pill" data-task-id="2">№2 · Треугольники в прям-ке</button>
+          <button class="num-pill" data-task-id="3">№3 · Два квадрата</button>
+          <button class="num-pill" data-task-id="4">№4 · Треугольник AEF</button>
+          <button class="num-pill" data-task-id="5">№5 · Виды 3D-фигуры</button>
+        </div>
+        <div class="trainer-stats">
+          <span class="pill pill-streak" id="trainerStreak">🔥 Серия: 0</span>
+          <span class="pill" id="trainerSolved">Решено: 0</span>
+        </div>
+      </div>
+
+      <div id="trainerCardContainer" class="trainer-card-wrap"></div>
+    </main>
+
+    <!-- РЕЖИМ 3: Доска учителя в форме тетрадного листа -->
+    <main id="view-board" class="view-section board-section">
+      <div class="board-workspace" id="boardWorkspace">
+        <!-- Левая панель сбоку: условие + готовый чертёж -->
+        <aside class="board-sidebar">
+          <div class="board-sidebar-head">
+            <div class="board-task-tabs" id="boardTaskTabs">
+              <button class="btab active" data-btask="1">№1</button>
+              <button class="btab" data-btask="2">№2</button>
+              <button class="btab" data-btask="3">№3</button>
+              <button class="btab" data-btask="4">№4</button>
+              <button class="btab" data-btask="5">№5</button>
+            </div>
+            <button id="btnBoardNewNums" class="btn btn-xs btn-secondary" title="Сгенерировать новые числа">🎲 Новые числа</button>
+          </div>
+
+          <div class="board-statement" id="boardStatement"></div>
+
+          <div class="board-diagram-box">
+            <div class="board-diagram-bar">
+              <span>📐 Чертёж к задаче</span>
+              <div class="diagram-mini-tools">
+                <button id="btnToggleDiagramDraw" class="mini-tool-btn" title="Рисовать пометки прямо на чертеже">✏️ На чертеже</button>
+                <button id="btnClearDiagramDraw" class="mini-tool-btn" title="Стереть пометки с чертежа">🧹</button>
+              </div>
+            </div>
+            <div class="board-diagram-stage" id="boardDiagramStage">
+              <div id="boardDiagramSvg" class="board-diagram-svg"></div>
+              <canvas id="diagramOverlayCanvas" class="diagram-overlay-canvas"></canvas>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Правая большая область: Тетрадный лист в клетку -->
+        <section class="board-notebook-pane">
+          <div class="board-toolbar">
+            <div class="tool-group">
+              <button class="tool-btn active" data-tool="pen" title="Ручка">✏️ Ручка</button>
+              <button class="tool-btn" data-tool="line" title="Прямая линия">📏 Линия</button>
+              <button class="tool-btn" data-tool="eraser" title="Ластик">🧹 Ластик</button>
+            </div>
+
+            <div class="tool-group colors-group" aria-label="Цвет ручки">
+              <button class="color-dot active" data-color="#1d4ed8" style="--c:#1d4ed8" title="Синяя ручка"></button>
+              <button class="color-dot" data-color="#0f172a" style="--c:#0f172a" title="Чёрная"></button>
+              <button class="color-dot" data-color="#dc2626" style="--c:#dc2626" title="Красная"></button>
+              <button class="color-dot" data-color="#15803d" style="--c:#15803d" title="Зелёная"></button>
+              <button class="color-dot" data-color="#ea580c" style="--c:#ea580c" title="Оранжевая"></button>
+            </div>
+
+            <div class="tool-group width-group" aria-label="Толщина">
+              <button class="width-btn" data-width="2.2" title="Тонкая"><span style="width:6px;height:6px"></span></button>
+              <button class="width-btn active" data-width="3.8" title="Средняя"><span style="width:10px;height:10px"></span></button>
+              <button class="width-btn" data-width="7.5" title="Маркер"><span style="width:15px;height:15px"></span></button>
+            </div>
+
+            <div class="tool-group actions-group">
+              <button id="btnBoardGrid5x5" class="tool-btn hidden" title="Показать 3 шаблона сеток 5×5 для Задания 5">⊞ Сетки 5×5</button>
+              <button id="btnBoardUndo" class="tool-btn" title="Отменить последний штрих">↩️ Отмена</button>
+              <button id="btnBoardClear" class="tool-btn btn-danger-soft" title="Очистить тетрадный лист">🗑️ Очистить</button>
+              <button id="btnBoardFullscreen" class="tool-btn" title="На весь экран (для электронной доски)">⛶ Доска</button>
+            </div>
+          </div>
+
+          <div class="notebook-sheet-wrap" id="notebookSheetWrap">
+            <div class="notebook-margin-line"></div>
+            <div class="notebook-header-stamp" id="notebookStamp">Классная работа · СОР-4 · Задание №1</div>
+            <div class="notebook-t5-template hidden" id="notebookT5Template" aria-hidden="true">
+              <div class="t5-tpl-card">
+                <span>⬇ Вид сверху</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+              <div class="t5-tpl-card">
+                <span>↗ Вид спереди</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+              <div class="t5-tpl-card">
+                <span>↖ Вид сбоку</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+            </div>
+            <canvas id="notebookCanvas" class="notebook-canvas"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

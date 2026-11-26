@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>СОР-4 · Математика 5 класс — Тренажёр и Доска учителя</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">СОР-4</span>
+        <div class="brand-text">
+          <h1>Математика · 5 класс</h1>
+          <span class="brand-sub">Генератор заданий · Автопроверка · Доска учителя</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Режимы работы">
+        <button class="tab-btn active" data-tab="exam">📝 Вариант СОР-4</button>
+        <button class="tab-btn" data-tab="trainer">🎯 Тренажёр</button>
+        <button class="tab-btn" data-tab="board">🧑‍🏫 Доска учителя</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <!-- РЕЖИМ 1: Полный вариант СОР-4 (25 баллов) -->
+    <main id="view-exam" class="view-section active">
+      <div class="exam-toolbar">
+        <div class="exam-meta">
+          <span class="pill pill-accent" id="variantBadge">Вариант №1</span>
+          <span class="pill">5 заданий · 25 баллов</span>
+          <span class="pill pill-int">Только целые ответы</span>
+        </div>
+        <div class="exam-buttons">
+          <button id="btnNewVariant" class="btn btn-secondary">🎲 Новый вариант</button>
+          <button id="btnCheckAll" class="btn btn-primary">✅ Проверить всю работу</button>
+        </div>
+      </div>
+
+      <div id="examScoreBanner" class="score-banner hidden"></div>
+
+      <div id="examTasksContainer" class="tasks-list"></div>
+
+      <div class="exam-bottom-bar">
+        <button id="btnCheckAllBottom" class="btn btn-primary btn-lg">✅ Проверить всю работу (25 баллов)</button>
+        <button id="btnNewVariantBottom" class="btn btn-secondary btn-lg">🎲 Сгенерировать новый вариант</button>
+      </div>
+    </main>
+
+    <!-- РЕЖИМ 2: Тренажёр по отдельным номерам -->
+    <main id="view-trainer" class="view-section">
+      <div class="trainer-header">
+        <div class="trainer-selector" id="trainerSelector">
+          <button class="num-pill active" data-task-id="1">№1 · Площади в прям-ке</button>
+          <button class="num-pill" data-task-id="2">№2 · Треугольники в прям-ке</button>
+          <button class="num-pill" data-task-id="3">№3 · Два квадрата</button>
+          <button class="num-pill" data-task-id="4">№4 · Треугольник AEF</button>
+          <button class="num-pill" data-task-id="5">№5 · Виды 3D-фигуры</button>
+        </div>
+        <div class="trainer-stats">
+          <span class="pill pill-streak" id="trainerStreak">🔥 Серия: 0</span>
+          <span class="pill" id="trainerSolved">Решено: 0</span>
+        </div>
+      </div>
+
+      <div id="trainerCardContainer" class="trainer-card-wrap"></div>
+    </main>
+
+    <!-- РЕЖИМ 3: Доска учителя в форме тетрадного листа -->
+    <main id="view-board" class="view-section board-section">
+      <div class="board-workspace" id="boardWorkspace">
+        <!-- Левая панель сбоку: условие + готовый чертёж -->
+        <aside class="board-sidebar">
+          <div class="board-sidebar-head">
+            <div class="board-task-tabs" id="boardTaskTabs">
+              <button class="btab active" data-btask="1">№1</button>
+              <button class="btab" data-btask="2">№2</button>
+              <button class="btab" data-btask="3">№3</button>
+              <button class="btab" data-btask="4">№4</button>
+              <button class="btab" data-btask="5">№5</button>
+            </div>
+            <button id="btnBoardNewNums" class="btn btn-xs btn-secondary" title="Сгенерировать новые числа">🎲 Новые числа</button>
+          </div>
+
+          <div class="board-statement" id="boardStatement"></div>
+
+          <div class="board-diagram-box">
+            <div class="board-diagram-bar">
+              <span>📐 Чертёж к задаче</span>
+              <div class="diagram-mini-tools">
+                <button id="btnToggleDiagramDraw" class="mini-tool-btn" title="Рисовать пометки прямо на чертеже">✏️ На чертеже</button>
+                <button id="btnClearDiagramDraw" class="mini-tool-btn" title="Стереть пометки с чертежа">🧹</button>
+              </div>
+            </div>
+            <div class="board-diagram-stage" id="boardDiagramStage">
+              <div id="boardDiagramSvg" class="board-diagram-svg"></div>
+              <canvas id="diagramOverlayCanvas" class="diagram-overlay-canvas"></canvas>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Правая большая область: Тетрадный лист в клетку -->
+        <section class="board-notebook-pane">
+          <div class="board-toolbar">
+            <div class="tool-group">
+              <button class="tool-btn active" data-tool="pen" title="Ручка">✏️ Ручка</button>
+              <button class="tool-btn" data-tool="line" title="Прямая линия">📏 Линия</button>
+              <button class="tool-btn" data-tool="eraser" title="Ластик">🧹 Ластик</button>
+            </div>
+
+            <div class="tool-group colors-group" aria-label="Цвет ручки">
+              <button class="color-dot active" data-color="#1d4ed8" style="--c:#1d4ed8" title="Синяя ручка"></button>
+              <button class="color-dot" data-color="#0f172a" style="--c:#0f172a" title="Чёрная"></button>
+              <button class="color-dot" data-color="#dc2626" style="--c:#dc2626" title="Красная"></button>
+              <button class="color-dot" data-color="#15803d" style="--c:#15803d" title="Зелёная"></button>
+              <button class="color-dot" data-color="#ea580c" style="--c:#ea580c" title="Оранжевая"></button>
+            </div>
+
+            <div class="tool-group width-group" aria-label="Толщина">
+              <button class="width-btn" data-width="2.2" title="Тонкая"><span style="width:6px;height:6px"></span></button>
+              <button class="width-btn active" data-width="3.8" title="Средняя"><span style="width:10px;height:10px"></span></button>
+              <button class="width-btn" data-width="7.5" title="Маркер"><span style="width:15px;height:15px"></span></button>
+            </div>
+
+            <div class="tool-group actions-group">
+              <button id="btnBoardGrid5x5" class="tool-btn hidden" title="Показать 3 шаблона сеток 5×5 для Задания 5">⊞ Сетки 5×5</button>
+              <button id="btnBoardUndo" class="tool-btn" title="Отменить последний штрих">↩️ Отмена</button>
+              <button id="btnBoardClear" class="tool-btn btn-danger-soft" title="Очистить тетрадный лист">🗑️ Очистить</button>
+              <button id="btnBoardFullscreen" class="tool-btn" title="На весь экран (для электронной доски)">⛶ Доска</button>
+            </div>
+          </div>
+
+          <div class="notebook-sheet-wrap" id="notebookSheetWrap">
+            <div class="notebook-margin-line"></div>
+            <div class="notebook-header-stamp" id="notebookStamp">Классная работа · СОР-4 · Задание №1</div>
+            <div class="notebook-t5-template hidden" id="notebookT5Template" aria-hidden="true">
+              <div class="t5-tpl-card">
+                <span>⬇ Вид сверху</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+              <div class="t5-tpl-card">
+                <span>↗ Вид спереди</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+              <div class="t5-tpl-card">
+                <span>↖ Вид сбоку</span>
+                <div class="t5-tpl-grid"></div>
+              </div>
+            </div>
+            <canvas id="notebookCanvas" class="notebook-canvas"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
